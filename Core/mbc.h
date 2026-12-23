@@ -9,6 +9,7 @@ typedef struct {
         GB_MBC2,
         GB_MBC3,
         GB_MBC5,
+        GB_MBC5_PLUS,
         GB_MBC7,
         GB_MMM01,
         GB_HUC1,

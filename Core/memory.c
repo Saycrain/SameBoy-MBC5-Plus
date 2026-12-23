@@ -885,6 +885,14 @@ static void write_mbc(GB_gameboy_t *gb, uint16_t addr, uint8_t value)
                     break;
             }
             break;
+        case GB_MBC5_PLUS:
+            switch (addr & 0xF000) {
+            case 0x0000: case 0x1000: gb->mbc_ram_enable          = value == 0x0A; break;
+            case 0x2000:              gb->mbc5_plus.rom_bank_low  = value; break;
+            case 0x3000:              gb->mbc5_plus.rom_bank_high = value; break;
+            case 0x4000: case 0x5000: gb->mbc5_plus.ram_bank      = value; break;
+            }
+            break;
         case GB_CAMERA:
             switch (addr & 0xF000) {
                 case 0x0000: case 0x1000: gb->mbc_ram_enable = (value & 0xF) == 0xA; break;

@@ -104,6 +104,10 @@ void GB_update_mbc_mappings(GB_gameboy_t *gb)
             gb->mbc_rom_bank = gb->mbc5.rom_bank_low | (gb->mbc5.rom_bank_high << 8);
             gb->mbc_ram_bank = gb->mbc5.ram_bank;
             break;
+        case GB_MBC5_PLUS:
+            gb->mbc_rom_bank = gb->mbc5_plus.rom_bank_low | (gb->mbc5_plus.rom_bank_high << 8);
+            gb->mbc_ram_bank = gb->mbc5_plus.ram_bank;
+            break;
         case GB_MBC7:
             gb->mbc_rom_bank = gb->mbc7.rom_bank;
             break;
@@ -282,6 +286,11 @@ void GB_reset_mbc(GB_gameboy_t *gb)
     else if (gb->cartridge_type->mbc_type == GB_MBC5 ||
              gb->cartridge_type->mbc_type == GB_CAMERA) {
         gb->mbc5.rom_bank_low = 1;
+        gb->mbc_rom_bank = 1;
+    }
+    else if (gb->cartridge_type->mbc_type == GB_MBC5_PLUS) {
+        gb->mbc5_plus.rom_bank_low = 1;
+        gb->mbc5_plus.rom_bank_high = 0;
         gb->mbc_rom_bank = 1;
     }
     else if (gb->cartridge_type->mbc_type == GB_MBC7) {
