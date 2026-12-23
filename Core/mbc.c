@@ -5,41 +5,45 @@
 
 const GB_cartridge_t GB_cart_defs[256] = {
     // From http://gbdev.gg8.se/wiki/articles/The_Cartridge_Header#0147_-_Cartridge_Type
-    /* MBC        RAM    BAT.   RTC    RUMB.   */
-    {  GB_NO_MBC, false, false, false, false}, // 00h  ROM ONLY
-    {  GB_MBC1  , false, false, false, false}, // 01h  MBC1
-    {  GB_MBC1  , true , false, false, false}, // 02h  MBC1+RAM
-    {  GB_MBC1  , true , true , false, false}, // 03h  MBC1+RAM+BATTERY
+    /* MBC           RAM    BAT.   RTC    RUMB.   */
+    {  GB_NO_MBC   , false, false, false, false}, // 00h  ROM ONLY
+    {  GB_MBC1     , false, false, false, false}, // 01h  MBC1
+    {  GB_MBC1     , true , false, false, false}, // 02h  MBC1+RAM
+    {  GB_MBC1     , true , true , false, false}, // 03h  MBC1+RAM+BATTERY
     [5] =
-    {  GB_MBC2  , true , false, false, false}, // 05h  MBC2
-    {  GB_MBC2  , true , true , false, false}, // 06h  MBC2+BATTERY
+    {  GB_MBC2     , true , false, false, false}, // 05h  MBC2
+    {  GB_MBC2     , true , true , false, false}, // 06h  MBC2+BATTERY
     [8] =
-    {  GB_NO_MBC, true , false, false, false}, // 08h  ROM+RAM
-    {  GB_NO_MBC, true , true , false, false}, // 09h  ROM+RAM+BATTERY
+    {  GB_NO_MBC   , true , false, false, false}, // 08h  ROM+RAM
+    {  GB_NO_MBC   , true , true , false, false}, // 09h  ROM+RAM+BATTERY
     [0xB] =
-    {  GB_MMM01 , false, false, false, false}, // 0Bh  MMM01
-    {  GB_MMM01 , true , false, false, false}, // 0Ch  MMM01+RAM
-    {  GB_MMM01 , true , true , false, false}, // 0Dh  MMM01+RAM+BATTERY
+    {  GB_MMM01    , false, false, false, false}, // 0Bh  MMM01
+    {  GB_MMM01    , true , false, false, false}, // 0Ch  MMM01+RAM
+    {  GB_MMM01    , true , true , false, false}, // 0Dh  MMM01+RAM+BATTERY
     [0xF] =
-    {  GB_MBC3  , false, true,  true , false}, // 0Fh  MBC3+TIMER+BATTERY
-    {  GB_MBC3  , true , true,  true , false}, // 10h  MBC3+TIMER+RAM+BATTERY
-    {  GB_MBC3  , false, false, false, false}, // 11h  MBC3
-    {  GB_MBC3  , true , false, false, false}, // 12h  MBC3+RAM
-    {  GB_MBC3  , true , true , false, false}, // 13h  MBC3+RAM+BATTERY
+    {  GB_MBC3     , false, true,  true , false}, // 0Fh  MBC3+TIMER+BATTERY
+    {  GB_MBC3     , true , true,  true , false}, // 10h  MBC3+TIMER+RAM+BATTERY
+    {  GB_MBC3     , false, false, false, false}, // 11h  MBC3
+    {  GB_MBC3     , true , false, false, false}, // 12h  MBC3+RAM
+    {  GB_MBC3     , true , true , false, false}, // 13h  MBC3+RAM+BATTERY
     [0x19] =
-    {  GB_MBC5  , false, false, false, false}, // 19h  MBC5
-    {  GB_MBC5  , true , false, false, false}, // 1Ah  MBC5+RAM
-    {  GB_MBC5  , true , true , false, false}, // 1Bh  MBC5+RAM+BATTERY
-    {  GB_MBC5  , false, false, false, true }, // 1Ch  MBC5+RUMBLE
-    {  GB_MBC5  , true , false, false, true }, // 1Dh  MBC5+RUMBLE+RAM
-    {  GB_MBC5  , true , true , false, true }, // 1Eh  MBC5+RUMBLE+RAM+BATTERY
+    {  GB_MBC5     , false, false, false, false}, // 19h  MBC5
+    {  GB_MBC5     , true , false, false, false}, // 1Ah  MBC5+RAM
+    {  GB_MBC5     , true , true , false, false}, // 1Bh  MBC5+RAM+BATTERY
+    {  GB_MBC5     , false, false, false, true }, // 1Ch  MBC5+RUMBLE
+    {  GB_MBC5     , true , false, false, true }, // 1Dh  MBC5+RUMBLE+RAM
+    {  GB_MBC5     , true , true , false, true }, // 1Eh  MBC5+RUMBLE+RAM+BATTERY
+    [0x1F] =
+    {  GB_MBC5_PLUS, false, false, false, false}, // 1Fh  MBC5PLUS
+    {  GB_MBC5_PLUS, true , false, false, false}, // 20h  MBC5PLUS+RAM
+    {  GB_MBC5_PLUS, true , true , false, false}, // 21h  MBC5PLUS+RAM+BATTERY
     [0x22] =
-    {  GB_MBC7  , true,  true,  false, false}, // 22h  MBC7+ACCEL+EEPROM
+    {  GB_MBC7     , true,  true,  false, false}, // 22h  MBC7+ACCEL+EEPROM
     [0xFC] =
-    {  GB_CAMERA, true , true , false, false}, // FCh  POCKET CAMERA
-    {  GB_NO_MBC, false, false, false, false}, // FDh  BANDAI TAMA5 (Todo: Not supported)
-    {  GB_HUC3  , true , true , true,  false}, // FEh  HuC3
-    {  GB_HUC1  , true , true , false, false}, // FFh  HuC1+RAM+BATTERY
+    {  GB_CAMERA   , true , true , false, false}, // FCh  POCKET CAMERA
+    {  GB_NO_MBC   , false, false, false, false}, // FDh  BANDAI TAMA5 (Todo: Not supported)
+    {  GB_HUC3     , true , true , true,  false}, // FEh  HuC3
+    {  GB_HUC1     , true , true , false, false}, // FFh  HuC1+RAM+BATTERY
 };
 
 void GB_update_mbc_mappings(GB_gameboy_t *gb)
