@@ -2,6 +2,22 @@
 
 SameBoy is an open source Game Boy (DMG) and Game Boy Color (CGB) emulator, written in portable C. It has a native Cocoa frontend for macOS, an SDL frontend for other operating systems, and a libretro core. It also includes a text-based debugger with an expression evaluator. Visit [the website](https://sameboy.github.io/).
 
+## About the fork
+Adds an enhanced version of the MBC5 mapper that I'll call the MBC5+ (or MBC5-Plus). with the only change from the original mapper being that it can access way more ROM banks. to be exact, it's able to access 128x as many, bringing the size limit from 8MiB to 1GiB.
+
+IDs assigned to the mapper with the Cartridge Type byte (0x147) in the ROM header
+```
+0x1F : MBC5_PLUS
+0x20 : MBC5_PLUS+RAM
+0x21 : MBC5_PLUS+RAM+BATTERY
+```
+Registers:
+ * 0000-1FFF - RAM Enable (Write Only) : Same as MBC5
+ * 2000-2FFF - 8 least significant bits of ROM bank number (Write Only) : Same as MBC5
+ * 3000-3FFF - 8 most significant bits of ROM bank number (Write Only) : Got enhanced from only using 1bit to the full 8bits
+ * 4000-5FFF - RAM bank number (Write Only) : Same as MBC5
+
+
 ## Features
 Features common to both Cocoa and SDL versions:
  * Supports Game Boy (DMG) and Game Boy Color (CGB) emulation
