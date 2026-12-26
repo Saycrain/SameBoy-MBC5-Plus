@@ -39,6 +39,9 @@ const GB_cartridge_t GB_cart_defs[256] = {
     {  GB_MBC5_PLUS, false, false, false, false}, // 28h  MBC5PLUS
     {  GB_MBC5_PLUS, true , false, false, false}, // 29h  MBC5PLUS+RAM
     {  GB_MBC5_PLUS, true , true , false, false}, // 2Ah  MBC5PLUS+RAM+BATTERY
+    {  GB_MBC5_PLUS, false, false, false, true }, // 2Bh  MBC5PLUS+RUMBLE
+    {  GB_MBC5_PLUS, true , false, false, true }, // 2Ch  MBC5PLUS+RUMBLE+RAM
+    {  GB_MBC5_PLUS, true , true , false, true }, // 2Dh  MBC5PLUS+RUMBLE+RAM+BATTERY
     [0xFC] =
     {  GB_CAMERA   , true , true , false, false}, // FCh  POCKET CAMERA
     {  GB_NO_MBC   , false, false, false, false}, // FDh  BANDAI TAMA5 (Todo: Not supported)

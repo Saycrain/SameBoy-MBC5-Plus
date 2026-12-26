@@ -7,9 +7,12 @@ Adds an enhanced version of the MBC5 mapper that I'll call the MBC5+ (or MBC5-Pl
 
 IDs assigned to the mapper with the Cartridge Type byte (0x147) in the ROM header
 ```
-0x1F : MBC5_PLUS
-0x20 : MBC5_PLUS+RAM
-0x21 : MBC5_PLUS+RAM+BATTERY
+0x28 : MBC5_PLUS
+0x29 : MBC5_PLUS+RAM
+0x2A : MBC5_PLUS+RAM+BATTERY
+0x2B : MBC5_PLUS+RUMBLE
+0x2C : MBC5_PLUS+RUMBLE+RAM
+0x2D : MBC5_PLUS+RUMBLE+RAM+BATTERY
 ```
 Registers:
  * 0000-1FFF - RAM Enable (Write Only) : Same as MBC5
@@ -43,7 +46,7 @@ Features common to both Cocoa and SDL versions:
 Features currently supported only with the Cocoa version:
  * Native Cocoa interface, with support for all system-wide features, such as drag-and-drop and smart titlebars
  * Game Boy Camera support
- 
+
 [Read more](https://sameboy.github.io/features/).
 
 ## Compatibility
