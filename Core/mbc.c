@@ -33,12 +33,12 @@ const GB_cartridge_t GB_cart_defs[256] = {
     {  GB_MBC5     , false, false, false, true }, // 1Ch  MBC5+RUMBLE
     {  GB_MBC5     , true , false, false, true }, // 1Dh  MBC5+RUMBLE+RAM
     {  GB_MBC5     , true , true , false, true }, // 1Eh  MBC5+RUMBLE+RAM+BATTERY
-    [0x1F] =
-    {  GB_MBC5_PLUS, false, false, false, false}, // 1Fh  MBC5PLUS
-    {  GB_MBC5_PLUS, true , false, false, false}, // 20h  MBC5PLUS+RAM
-    {  GB_MBC5_PLUS, true , true , false, false}, // 21h  MBC5PLUS+RAM+BATTERY
     [0x22] =
     {  GB_MBC7     , true,  true,  false, false}, // 22h  MBC7+ACCEL+EEPROM
+    [0x28] =
+    {  GB_MBC5_PLUS, false, false, false, false}, // 28h  MBC5PLUS
+    {  GB_MBC5_PLUS, true , false, false, false}, // 29h  MBC5PLUS+RAM
+    {  GB_MBC5_PLUS, true , true , false, false}, // 2Ah  MBC5PLUS+RAM+BATTERY
     [0xFC] =
     {  GB_CAMERA   , true , true , false, false}, // FCh  POCKET CAMERA
     {  GB_NO_MBC   , false, false, false, false}, // FDh  BANDAI TAMA5 (Todo: Not supported)
@@ -104,12 +104,12 @@ void GB_update_mbc_mappings(GB_gameboy_t *gb)
             gb->mbc_rom_bank = gb->mbc5.rom_bank_low | (gb->mbc5.rom_bank_high << 8);
             gb->mbc_ram_bank = gb->mbc5.ram_bank;
             break;
+        case GB_MBC7:
+            gb->mbc_rom_bank = gb->mbc7.rom_bank;
+            break;
         case GB_MBC5_PLUS:
             gb->mbc_rom_bank = gb->mbc5_plus.rom_bank_low | (gb->mbc5_plus.rom_bank_high << 8);
             gb->mbc_ram_bank = gb->mbc5_plus.ram_bank;
-            break;
-        case GB_MBC7:
-            gb->mbc_rom_bank = gb->mbc7.rom_bank;
             break;
         case GB_MMM01:
             if (gb->mmm01.locked) {
@@ -288,16 +288,16 @@ void GB_reset_mbc(GB_gameboy_t *gb)
         gb->mbc5.rom_bank_low = 1;
         gb->mbc_rom_bank = 1;
     }
-    else if (gb->cartridge_type->mbc_type == GB_MBC5_PLUS) {
-        gb->mbc5_plus.rom_bank_low = 1;
-        gb->mbc5_plus.rom_bank_high = 0;
-        gb->mbc_rom_bank = 1;
-    }
     else if (gb->cartridge_type->mbc_type == GB_MBC7) {
         gb->mbc7.x_latch = gb->mbc7.y_latch = 0x8000;
         gb->mbc7.latch_ready = true;
         gb->mbc7.read_bits = -1;
         gb->mbc7.eeprom_do = true;
+    }
+    else if (gb->cartridge_type->mbc_type == GB_MBC5_PLUS) {
+        gb->mbc5_plus.rom_bank_low = 1;
+        gb->mbc5_plus.rom_bank_high = 0;
+        gb->mbc_rom_bank = 1;
     }
     else {
         gb->mbc_rom_bank = 1;

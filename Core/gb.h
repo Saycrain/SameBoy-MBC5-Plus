@@ -448,12 +448,6 @@ struct GB_gameboy_internal_s {
                 uint8_t rom_bank_high:1;
                 uint8_t ram_bank:4;
             } mbc5; // Also used for GB_CAMERA
-            
-            struct {
-                uint8_t rom_bank_low;
-                uint8_t rom_bank_high;
-                uint8_t ram_bank:4;
-            } mbc5_plus;
                
             struct {
                 uint16_t x_latch;
@@ -470,6 +464,12 @@ struct GB_gameboy_internal_s {
                 bool secondary_ram_enable:1;
                 bool eeprom_write_enabled:1;
             } mbc7;
+            
+            struct {
+                uint8_t rom_bank_low;
+                uint8_t rom_bank_high;
+                uint8_t ram_bank:4;
+            } mbc5_plus;
                
             struct {
                 uint8_t rom_bank_low:5;

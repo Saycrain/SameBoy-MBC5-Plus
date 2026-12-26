@@ -260,12 +260,12 @@ static size_t bess_size_for_cartridge(const GB_cartridge_t *cart)
             return sizeof(BESS_block_t) + 3 * sizeof(BESS_MBC_pair_t) + (cart->has_rtc? sizeof(BESS_RTC_t) : 0);
         case GB_MBC5:
             return sizeof(BESS_block_t) + 4 * sizeof(BESS_MBC_pair_t);
-        case GB_MBC5_PLUS:
-            return sizeof(BESS_block_t) + 4 * sizeof(BESS_MBC_pair_t);
         case GB_CAMERA:
             return sizeof(BESS_block_t) + 3 * sizeof(BESS_MBC_pair_t);
         case GB_MBC7:
             return sizeof(BESS_block_t) + 3 * sizeof(BESS_MBC_pair_t) + sizeof(BESS_MBC7_t);
+        case GB_MBC5_PLUS:
+            return sizeof(BESS_block_t) + 4 * sizeof(BESS_MBC_pair_t);
         case GB_MMM01:
             return sizeof(BESS_block_t) + 8 * sizeof(BESS_MBC_pair_t);
         case GB_HUC1:
