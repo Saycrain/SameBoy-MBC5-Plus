@@ -10,17 +10,17 @@ const GB_cartridge_t GB_cart_defs[256] = {
     {  GB_MBC1     , false, false, false, false}, // 01h  MBC1
     {  GB_MBC1     , true , false, false, false}, // 02h  MBC1+RAM
     {  GB_MBC1     , true , true , false, false}, // 03h  MBC1+RAM+BATTERY
-    [5] =
+    [0x05] =
     {  GB_MBC2     , true , false, false, false}, // 05h  MBC2
     {  GB_MBC2     , true , true , false, false}, // 06h  MBC2+BATTERY
-    [8] =
+    [0x08] =
     {  GB_NO_MBC   , true , false, false, false}, // 08h  ROM+RAM
     {  GB_NO_MBC   , true , true , false, false}, // 09h  ROM+RAM+BATTERY
-    [0xB] =
+    [0x0B] =
     {  GB_MMM01    , false, false, false, false}, // 0Bh  MMM01
     {  GB_MMM01    , true , false, false, false}, // 0Ch  MMM01+RAM
     {  GB_MMM01    , true , true , false, false}, // 0Dh  MMM01+RAM+BATTERY
-    [0xF] =
+    [0x0F] =
     {  GB_MBC3     , false, true,  true , false}, // 0Fh  MBC3+TIMER+BATTERY
     {  GB_MBC3     , true , true,  true , false}, // 10h  MBC3+TIMER+RAM+BATTERY
     {  GB_MBC3     , false, false, false, false}, // 11h  MBC3
