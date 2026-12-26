@@ -17,7 +17,7 @@ IDs assigned to the mapper with the Cartridge Type byte (0x147) in the ROM heade
 Registers:
  * 0000-1FFF - RAM Enable (Write Only) : Same as MBC5
  * 2000-2FFF - 8 least significant bits of ROM bank number (Write Only) : Same as MBC5
- * 3000-3FFF - 8 most significant bits of ROM bank number (Write Only) : Got enhanced from only using 1bit to the full 8bits
+ * 3000-3FFF - 8 most significant bits of ROM bank number (Write Only) : Got extended from only using 1bit to the full 8bits
  * 4000-5FFF - RAM bank number (Write Only) : Same as MBC5
 
 
